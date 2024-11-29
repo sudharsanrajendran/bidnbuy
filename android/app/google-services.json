@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "36985304599",
+    "project_id": "bidnbuy-bee45",
+    "storage_bucket": "bidnbuy-bee45.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:36985304599:android:1f681bceb3fcd589d44e52",
+        "android_client_info": {
+          "package_name": "com.cashgate.bidnbuy"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "36985304599-o5u3fcsu1ubfdb01qfbu3vntnvcjd07r.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.cashgate.bidnbuy",
+            "certificate_hash": "c3b5da2ed76c7d77b118f3465148a78405bcfdf7"
+          }
+        },
+        {
+          "client_id": "36985304599-gh3h4ropppmlirddla2tssa9ofpcnq86.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDmUQcHSujt5ZZC0_ME7stWuMXx1FZR5is"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "36985304599-gh3h4ropppmlirddla2tssa9ofpcnq86.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "36985304599-fd7p1juu4hlku7r0e6ken08nfno8il6c.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.cashgatetech.bidnbuy"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>36985304599-fd7p1juu4hlku7r0e6ken08nfno8il6c.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.36985304599-fd7p1juu4hlku7r0e6ken08nfno8il6c</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>36985304599-o5u3fcsu1ubfdb01qfbu3vntnvcjd07r.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyAqSHvVg7C6B4qy7EluyUm_-sniFmmfvH0</string>
+	<key>GCM_SENDER_ID</key>
+	<string>36985304599</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.cashgatetech.bidnbuy</string>
+	<key>PROJECT_ID</key>
+	<string>bidnbuy-bee45</string>
+	<key>STORAGE_BUCKET</key>
+	<string>bidnbuy-bee45.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:36985304599:ios:9bdb79563eab7118d44e52</string>
+</dict>
+</plist>
