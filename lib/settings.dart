@@ -30,7 +30,7 @@ class AppSettings {
   static const String andoidPackageName = 'com.cashgate.bidnbuy';
   static const String shareAppText = "Share this App";
 
-  static const String hostUrl = "https://admin.bidnbuy.co"; //don't add / at end but https:// is required
+  static const String hostUrl = "https://api.bidnbuy.co"; //don't add / at end but https:// is required
 
   ///API Setting
 
@@ -55,7 +55,7 @@ it will call API in background without showing the process and when data availab
   //static const String shareNavigationWebUrl = "eclassify.thewrteam.in";
 
   //static const String shareNavigationWebUrl = "eclassify.wrteam.me";
-  static const String shareNavigationWebUrl = "admin.bidnbuy.co";
+  static const String shareNavigationWebUrl = "api.bidnbuy.co";
 
   /// You will find this prefix from firebase console in dynamic link section
   static const String deepLinkPrefix =

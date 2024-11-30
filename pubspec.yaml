@@ -4,7 +4,7 @@ description: BidnBuy is your go-to classified app for buying and selling new and
 
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev [Be careful]
 
-version: 1.0.0+3
+version: 1.0.0+1
 
 environment:
   sdk: ">=3.0.6 <4.0.0"
