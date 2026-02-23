@@ -1,0 +1,62 @@
+{
+  "project_info": {
+    "project_number": "229063069658",
+    "project_id": "bbsale-51160",
+    "storage_bucket": "bbsale-51160.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:229063069658:android:f0a5c564e6d74a54573ae3",
+        "android_client_info": {
+          "package_name": "com.app.bbsale"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "229063069658-6l360213o0ecm0u6ic7eeopoijth7gg3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.app.bbsale",
+            "certificate_hash": "571443c66a33881d95e565d72cfcaf6649cd2aa6"
+          }
+        },
+        {
+          "client_id": "229063069658-ijodai03o2nm9dl7l3d8l23t5s6l7raq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.app.bbsale",
+            "certificate_hash": "36f039542f8303ba7df2d63c04d3f67c515654c4"
+          }
+        },
+        {
+          "client_id": "229063069658-t4u76iu10r8ns9o14acefqmrre8kc8u4.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCjP74LsLyuGDGaHq24kL5pXVOwmEXdPJA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "229063069658-t4u76iu10r8ns9o14acefqmrre8kc8u4.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "229063069658-mms391uf69ms5ra57sajbfstmahm3iae.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.app.bbsale"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
