@@ -14,7 +14,7 @@ import 'package:BidNBuy/ui/theme/theme.dart';
 import 'package:BidNBuy/utils/app_icon.dart';
 import 'package:BidNBuy/utils/constant.dart';
 import 'package:BidNBuy/utils/extensions/extensions.dart';
-import 'package:BidNBuy/utils/helper_utils.dart';
+
 import 'package:BidNBuy/utils/login/lib/login_status.dart';
 import 'package:BidNBuy/utils/api.dart';
 import 'package:BidNBuy/data/cubits/auth/authentication_cubit.dart';
@@ -24,7 +24,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:BidNBuy/utils/login/lib/payloads.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 
 class SignUpMainScreen extends StatefulWidget {
   const SignUpMainScreen({super.key});
@@ -75,14 +74,11 @@ class LoginScreenState extends State<SignUpMainScreen> {
       if (state is MFail) {
         if (state.error is FirebaseAuthException) {
           try {
-            HelperUtils.showSnackBarMessage(context,
-                (state.error as FirebaseAuthException).message!.toString());
+            print((state.error as FirebaseAuthException).message!.toString());
           } catch (e) {}
         } else {
-          HelperUtils.showSnackBarMessage(context, state.error.toString());
+          print(state.error.toString());
         }
-        /*HelperUtils.showSnackBarMessage(context, state.error.toString(),
-              type: MessageType.error);*/
       }
       if (state is MSuccess) {
         // Widgets.hideLoder(context);

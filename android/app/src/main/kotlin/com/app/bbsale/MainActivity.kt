@@ -1,4 +1,4 @@
-package com.cashgate.bidnbuy
+package com.app.bbsale
 
 
 import io.flutter.embedding.android.FlutterFragmentActivity

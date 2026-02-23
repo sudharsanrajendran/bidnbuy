@@ -76,13 +76,14 @@ dependencies:
   sms_autofill: ^2.4.0
   webview_flutter: ^4.9.0
   flutter_widget_from_html: ^0.15.2
-  intl: ^0.19.0
+  intl: ^0.20.2
   #flutter_keyboard_visibility: ^6.0.0
   #pay_with_paystack:
 
 
 
 dependency_overrides:
+  record_linux: ^1.0.0 # Force newer version to match interface
   #intl: ^0.17.0
 #  flutter_paystack:
 #    git:

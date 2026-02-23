@@ -14,7 +14,6 @@ import 'package:BidNBuy/ui/theme/theme.dart';
 import 'package:BidNBuy/utils/app_icon.dart';
 import 'package:BidNBuy/utils/constant.dart';
 import 'package:BidNBuy/utils/extensions/extensions.dart';
-import 'package:BidNBuy/utils/helper_utils.dart';
 
 import 'package:BidNBuy/utils/login/lib/login_status.dart';
 import 'package:BidNBuy/utils/api.dart';
@@ -74,14 +73,9 @@ class MobileSignUpScreenState extends State<MobileSignUpScreen> {
     context.read<AuthenticationCubit>().init();
     context.read<FetchSystemSettingsCubit>().fetchSettings();
     context.read<AuthenticationCubit>().listen((MLoginState state) {
-
-
       if (state is MFail) {
-        //Widgets.hideLoder(context);
-
-        //if (!isOtpSent && isMobileNumberField) {
         Widgets.hideLoder(context);
-        //}
+        print("Mobile Signup Error: ${state.error}");
       }
     });
   }
@@ -642,8 +636,7 @@ class MobileSignUpScreenState extends State<MobileSignUpScreen> {
               } else {*/
 
               if (otp!.trim().length < 6) {
-                HelperUtils.showSnackBarMessage(
-                    context, "pleaseEnterSixDigits".translate(context));
+                print("pleaseEnterSixDigits".translate(context));
               } else {
                 phoneLoginPayload.setOTP(otp!.trim());
                 context.read<AuthenticationCubit>().authenticate();

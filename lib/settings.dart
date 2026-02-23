@@ -27,10 +27,11 @@ class PaymentGateway {
 class AppSettings {
   /// Basic Settings
   static const String applicationName = 'BidNBuy';
-  static const String andoidPackageName = 'com.cashgate.bidnbuy';
+  static const String andoidPackageName = 'com.app.bbsale';
   static const String shareAppText = "Share this App";
 
-  static const String hostUrl = "https://api.bidnbuy.co"; //don't add / at end but https:// is required
+  static const String hostUrl =
+      "https://admin.bidnbuy.co"; //don't add / at end but https:// is required
 
   ///API Setting
 

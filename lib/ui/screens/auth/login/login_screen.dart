@@ -99,8 +99,7 @@ class LoginScreenState extends State<LoginScreen> {
           isOtpSent = true;
           setState(() {});
           if (isMobileNumberField) {
-            HelperUtils.showSnackBarMessage(
-                context, "optsentsuccessflly".translate(context));
+            print("optsentsuccessflly".translate(context));
           }
         }
       }
@@ -113,20 +112,16 @@ class LoginScreenState extends State<LoginScreen> {
         }
 
         if (isOtpSent && (otp!.trim().isEmpty)) {
-          HelperUtils.showSnackBarMessage(context,
-              "${"weSentCodeOnNumber".translate(context)}\t${emailMobileTextController.text}",
-              type: MessageType.error);
+          print(
+              "${"weSentCodeOnNumber".translate(context)}\t${emailMobileTextController.text}");
         } else {
           if (state.error is FirebaseAuthException) {
             try {
-              HelperUtils.showSnackBarMessage(context,
-                  (state.error as FirebaseAuthException).message!.toString());
+              print((state.error as FirebaseAuthException).message!.toString());
             } catch (e) {}
           } else {
-            HelperUtils.showSnackBarMessage(context, state.error.toString());
+            print(state.error.toString());
           }
-          /*HelperUtils.showSnackBarMessage(context, state.error.toString(),
-              type: MessageType.error);*/
         }
       }
       if (state is MSuccess) {
@@ -347,8 +342,7 @@ class LoginScreenState extends State<LoginScreen> {
                     }
 
                     if (state is LoginFailure) {
-                      HelperUtils.showSnackBarMessage(
-                          context, state.errorMessage.toString());
+                      print(state.errorMessage.toString());
                     }
                   },
                   child: BlocConsumer<AuthenticationCubit, AuthenticationState>(
@@ -366,7 +360,17 @@ class LoginScreenState extends State<LoginScreen> {
                                 credential: state.credential,
                                 countryCode: null);
                           } else {
-                            // HelperUtils.showSnackBarMessage(context,"Please Verify Your email first" );
+                            print(
+                                "DEBUG: User email not verified. Sending verification email...");
+                            state.credential.user
+                                ?.sendEmailVerification()
+                                .then((value) {
+                              print(
+                                  "DEBUG: Verification email resent successfully!");
+                            }).catchError((error) {
+                              print(
+                                  "DEBUG: Failed to resend verification email: $error");
+                            });
                           }
                         } else if (state.type == AuthenticationType.phone) {
                           context.read<LoginCubit>().login(
@@ -389,6 +393,7 @@ class LoginScreenState extends State<LoginScreen> {
 
                       if (state is AuthenticationFail) {
                         Widgets.hideLoder(context);
+                        print("Authentication Error: ${state.error}");
                       }
 
                       if (state is AuthenticationInProcess) {
@@ -899,8 +904,7 @@ class LoginScreenState extends State<LoginScreen> {
             context,
             onPressed: () {
               if (otp!.trim().length < 6) {
-                HelperUtils.showSnackBarMessage(
-                    context, "pleaseEnterSixDigits".translate(context));
+                print("pleaseEnterSixDigits".translate(context));
               } else {
                 phoneLoginPayload.setOTP(otp!.trim());
                 context.read<AuthenticationCubit>().authenticate();

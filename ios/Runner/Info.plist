@@ -29,7 +29,7 @@
 			<string>Editor</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>com.googleusercontent.apps.36985304599-fd7p1juu4hlku7r0e6ken08nfno8il6c</string>
+				<string>com.googleusercontent.apps.229063069658-mms391uf69ms5ra57sajbfstmahm3iae</string>
 			</array>
 		</dict>
 		<dict>
@@ -37,7 +37,7 @@
 			<string>Editor</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>app-1-36985304599-ios-9bdb79563eab7118d44e52</string>
+				<string>app-1-229063069658-ios-0ae3c3c51236ec05573ae3</string>
 			</array>
 		</dict>
 		<dict>
@@ -47,7 +47,7 @@
 			<string>Bundle ID</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>com.cashgatetech.bidnbuy</string>
+				<string>com.app.bbsale</string>
 			</array>
 		</dict>
 	</array>
@@ -64,7 +64,7 @@
 	<key>GADNativeAdValidatorEnabled</key>
 	<false/>
 	<key>GIDClientID</key>
-	<string>6343732161-2d2p8ap7p3t8telagot152vrnotuptav.apps.googleusercontent.com</string>
+	<string>229063069658-mms391uf69ms5ra57sajbfstmahm3iae.apps.googleusercontent.com</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>sms</string>

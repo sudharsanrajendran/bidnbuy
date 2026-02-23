@@ -12,7 +12,7 @@ import 'package:BidNBuy/utils/app_icon.dart';
 import 'package:BidNBuy/utils/cloudState/cloud_state.dart';
 import 'package:BidNBuy/utils/constant.dart';
 import 'package:BidNBuy/utils/extensions/extensions.dart';
-import 'package:BidNBuy/utils/helper_utils.dart';
+
 import 'package:BidNBuy/utils/login/lib/payloads.dart';
 import 'package:BidNBuy/utils/ui_utils.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -76,7 +76,15 @@ class _SignupScreenState extends CloudState<SignupScreen> {
           listener: (context, state) {
             if (state is AuthenticationSuccess) {
               if (state.type == AuthenticationType.email) {
-                FirebaseAuth.instance.currentUser?.sendEmailVerification();
+                print(
+                    "DEBUG: Attempting to send verification email to: ${FirebaseAuth.instance.currentUser?.email}");
+                FirebaseAuth.instance.currentUser
+                    ?.sendEmailVerification()
+                    .then((value) {
+                  print("DEBUG: Verification email sent successfully!");
+                }).catchError((error) {
+                  print("DEBUG: Failed to send verification email: $error");
+                });
 
                 // Navigator.pushReplacementNamed(context, Routes.);
                 Navigator.push<dynamic>(context, BlurredRouter(
@@ -93,8 +101,7 @@ class _SignupScreenState extends CloudState<SignupScreen> {
 
             if (state is AuthenticationFail) {
               if (state.error is FirebaseAuthException) {
-                HelperUtils.showSnackBarMessage(
-                    context, (state.error as FirebaseAuthException).message!);
+                print((state.error as FirebaseAuthException).message!);
               }
             }
           },
@@ -274,26 +281,27 @@ class _SignupScreenState extends CloudState<SignupScreen> {
           height: 24,
         ),
         if (Constant.googleAuthentication == "1")
-        UiUtils.buildButton(context,
-            prefixWidget: Padding(
-              padding: EdgeInsetsDirectional.only(end: 10.0),
-              child: UiUtils.getSvg(AppIcons.googleIcon, width: 22, height: 22),
-            ),
-            showElevation: false,
-            buttonColor: secondaryColor_,
-            border:
-                context.watch<AppThemeCubit>().state.appTheme != AppTheme.dark
-                    ? BorderSide(
-                        color: context.color.textDefaultColor.withOpacity(0.5))
-                    : null,
-            textColor: textDarkColor, onPressed: () {
-          context.read<AuthenticationCubit>().setData(
-              payload: GoogleLoginPayload(), type: AuthenticationType.google);
-          context.read<AuthenticationCubit>().authenticate();
-        },
-            radius: 8,
-            height: 46,
-            buttonTitle: "continueWithGoogle".translate(context)),
+          UiUtils.buildButton(context,
+              prefixWidget: Padding(
+                padding: EdgeInsetsDirectional.only(end: 10.0),
+                child:
+                    UiUtils.getSvg(AppIcons.googleIcon, width: 22, height: 22),
+              ),
+              showElevation: false,
+              buttonColor: secondaryColor_,
+              border: context.watch<AppThemeCubit>().state.appTheme !=
+                      AppTheme.dark
+                  ? BorderSide(
+                      color: context.color.textDefaultColor.withOpacity(0.5))
+                  : null,
+              textColor: textDarkColor, onPressed: () {
+            context.read<AuthenticationCubit>().setData(
+                payload: GoogleLoginPayload(), type: AuthenticationType.google);
+            context.read<AuthenticationCubit>().authenticate();
+          },
+              radius: 8,
+              height: 46,
+              buttonTitle: "continueWithGoogle".translate(context)),
         if (Constant.appleAuthentication == "1" && Platform.isIOS) ...[
           const SizedBox(
             height: 12,

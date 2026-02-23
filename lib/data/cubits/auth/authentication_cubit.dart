@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:BidNBuy/utils/constant.dart';
 import 'package:BidNBuy/utils/extensions/extensions.dart';
 import 'package:BidNBuy/utils/login/apple_login/apple_login.dart';
@@ -6,7 +7,7 @@ import 'package:BidNBuy/utils/login/email_login/email_login.dart';
 import 'package:BidNBuy/utils/login/google_login/google_login.dart';
 import 'package:BidNBuy/utils/login/phone_login/phone_login.dart';
 import 'package:BidNBuy/utils/login/lib/login_system.dart';
-import 'package:BidNBuy/utils/helper_utils.dart';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:BidNBuy/utils/login/lib/login_status.dart';
 import 'package:BidNBuy/utils/login/lib/payloads.dart';
@@ -78,7 +79,6 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
 
       UserCredential? credential = await mMultiAuthentication.login();
 
-
       LoginPayload? payloadData = (payload);
 
       if (payloadData is EmailLoginPayload &&
@@ -87,16 +87,15 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
           User? user = credential.user;
           if (user != null && !user.emailVerified) {
             // Handle the case when the user's email is not verified
-            emit(AuthenticationFail(HelperUtils.showSnackBarMessage(
-                Constant.navigatorKey.currentContext,
-                "pleaseFirstVerifyUser"
-                    .translate(Constant.navigatorKey.currentContext!))));
+            print("pleaseFirstVerifyUser"
+                .translate(Constant.navigatorKey.currentContext!));
+            emit(AuthenticationFail(""));
           } else {
-            emit(AuthenticationSuccess(type!, credential,payload!));
+            emit(AuthenticationSuccess(type!, credential, payload!));
           }
         }
       } else {
-        emit(AuthenticationSuccess(type!, credential!,payload!));
+        emit(AuthenticationSuccess(type!, credential!, payload!));
       }
       /*if (credential != null) {
         emit(AuthenticationSuccess(type!, credential));

@@ -1,11 +1,10 @@
-
 import 'package:BidNBuy/app/routes.dart';
 import 'package:BidNBuy/ui/screens/home/home_screen.dart';
 import 'package:BidNBuy/ui/screens/widgets/animated_routes/blur_page_route.dart';
 import 'package:BidNBuy/ui/screens/widgets/custom_text_form_field.dart';
 import 'package:BidNBuy/ui/theme/theme.dart';
 import 'package:BidNBuy/utils/extensions/extensions.dart';
-import 'package:BidNBuy/utils/helper_utils.dart';
+
 import 'package:BidNBuy/utils/ui_utils.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -103,22 +102,17 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       try {
                         await _auth
                             .sendPasswordResetEmail(
-                                email: _emailController.text)
+                                email: _emailController.text.trim())
                             .then((value) {
-                          HelperUtils.showSnackBarMessage(context,
-                              "resetPasswordSuccess".translate(context),
-                              type: MessageType.success);
+                          print("resetPasswordSuccess".translate(context));
                           Navigator.of(context).pushNamedAndRemoveUntil(
                               Routes.login, (route) => false);
                         });
                       } on FirebaseAuthException catch (e) {
                         if (e.code == 'user-not-found') {
-                          HelperUtils.showSnackBarMessage(
-                              context, "userNotFound".translate(context),
-                              type: MessageType.error);
+                          print("userNotFound".translate(context));
                         } else {
-                          HelperUtils.showSnackBarMessage(context, e.toString(),
-                              type: MessageType.error);
+                          print(e.toString());
                         }
                       }
                     }

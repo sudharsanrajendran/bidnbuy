@@ -12,7 +12,7 @@ import FirebaseMessaging
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-    GMSServices.provideAPIKey("AIzaSyA7Uy8NqoLqv6MsXdX3QR3jZOoeApK5Z2A")
+    GMSServices.provideAPIKey("AIzaSyC8dhJFT2AiqlHnFpZZM19QQbIQjkHO8e0")
     GeneratedPluginRegistrant.register(with: self)
       
       SwiftAwesomeNotificationsPlugin.setPluginRegistrantCallback { registry in
